@@ -1,0 +1,23 @@
+/* Center tables, mermaid diagrams, and stand-alone images. */
+
+/* Tables: Material wraps each table in .md-typeset__scrollwrap > .md-typeset__table
+   (inline-block). Center the block; keep cell text left-aligned. A table wider than
+   the page still scrolls, because overflowing lines fall back to start alignment. */
+.md-typeset__scrollwrap {
+  text-align: center;
+}
+.md-typeset__table {
+  text-align: left;
+}
+
+/* Mermaid diagrams (flowcharts, gantt, gitGraph, ...). */
+.md-typeset .mermaid {
+  text-align: center;
+}
+
+/* Images that sit alone in a paragraph (infographics, diagrams). */
+.md-typeset p > img:only-child {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}

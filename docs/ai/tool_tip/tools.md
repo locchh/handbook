@@ -1,25 +1,39 @@
 # AI Tools
 
-Choose AI tools by the part of the workflow that needs help: changing code, running a model, evaluating its answers, or operating a deployed system. A coding assistant and an inference server solve different problems; an evaluation suite tells you whether either change helped your application.
+Pick an AI tool by the job you need done: changing code, running a model, checking its answers, or running it in production. A coding assistant and a model server solve different problems. An evaluation suite tells you whether a change to either one actually helped.
 
-See [The LLM Landscape](../basics/landscape.md) for the broader architecture and [Software Tools](../../software/tool_tip/tools.md) for environments, checks, and local services.
+!!! abstract "At a glance"
+    - Start with **one** coding assistant on **one** small change, and check its work with real commands.
+    - Before you run a model yourself, write down the model, its license, and your hardware limits.
+    - Build a small test set of real tasks **before** you tune prompts.
+    - Version the prompt, the model settings, and the test set together, so you can explain every result.
+    - Add more tools only when a measured need calls for them.
+
+For the bigger picture, see [The LLM Landscape](../basics/landscape.md). For general developer tooling (environments, code checks, local services), see [Software Tools](../../software/tool_tip/tools.md).
 
 ## Choose by task
 
-| Task | Starting point | Decision to make |
+| Task | Start with | Question to answer first |
 |---|---|---|
-| Work on a codebase | [Claude Code](claude_code.md), [Codex](codex.md) | Which tool fits your editor, repository instructions, and permission boundaries? |
-| Understand unfamiliar code | [DeepWiki](https://deepwiki.com/) | Can you verify its explanation against the relevant source and revision? |
-| Supply library documentation | [Context7](https://github.com/upstash/context7) | Does the retrieved documentation match the project's dependency version? |
-| Explore models and datasets | [Hugging Face](https://huggingface.co/docs) | Does the model's license, size, and intended use fit the task? |
-| Experiment with local inference | [Ollama](https://docs.ollama.com/) | Does the model fit your hardware and produce acceptable answers? |
-| Serve models on shared infrastructure | [vLLM](https://docs.vllm.ai/en/latest/) | Can the server meet concurrency, latency, and memory requirements? |
-| Compare prompts and models | [Promptfoo](https://www.promptfoo.dev/docs/intro/) | Which examples and assertions define success? |
-| Track experiments and application behavior | [MLflow](https://mlflow.org/docs/latest/) | What parameters, artifacts, metrics, and traces explain each result? |
+| Work on a codebase | [Claude Code](claude_code/index.md), [Codex](codex/index.md) | Which tool fits your editor, repository instructions, and permission rules? |
+| Understand unfamiliar code | [DeepWiki](https://deepwiki.com/) | Can you check its explanation against the source, at the right revision? |
+| Give the assistant library docs | [Context7](https://github.com/upstash/context7) | Do the docs match the library version your project uses? |
+| Explore models and datasets | [Hugging Face](https://huggingface.co/docs) | Do the model's license, size, and intended use fit your task? |
+| Try a model on your own machine | [Ollama](https://docs.ollama.com/) | Does the model fit your hardware, and are its answers good enough? |
+| Serve models to many users | [vLLM](https://docs.vllm.ai/en/latest/) | Can the server handle your concurrency, latency, and memory needs? |
+| Compare prompts and models | [Promptfoo](https://www.promptfoo.dev/docs/intro/) | Which examples and checks define success? |
+| Track experiments and app behavior | [MLflow](https://mlflow.org/docs/latest/) | Which parameters, files, metrics, and traces explain each result? |
 
 ## Coding assistants
 
-Use one assistant on a bounded change first. Give it the goal, relevant files, constraints, and commands that demonstrate success. Read its diff and run those commands before accepting the result.
+Try one assistant on a small, bounded change first. Tell it four things:
+
+1. **The goal**: what should change.
+2. **The context**: which files to start from.
+3. **The constraints**: what it must not change.
+4. **How to verify**: the commands that prove it worked.
+
+Then read its diff and run those commands yourself before you accept the result.
 
 ```text
 Goal: handle an empty result in the search page.
@@ -30,56 +44,76 @@ then run the project's lint and build commands.
 Report: summarize the behavior change and anything not verified.
 ```
 
-The detailed [Claude Code](claude_code.md) and [Codex](codex.md) guides cover their repository context and execution controls. Use [Spec-Driven Development](spec_driven_development.md) when a change needs explicit acceptance criteria across several steps.
+Where to go next:
 
-Community collections such as [AITmpl](https://www.aitmpl.com/agents) and [Playbooks](https://playbooks.com/) can provide starting points for configuration and reusable instructions. Read the commands, hooks, and integration requirements before importing them; keep only the parts that match your workflow.
+- [Claude Code](claude_code/index.md) and [Codex](codex/index.md) explain each tool's repository instructions and safety controls. [Coming from Claude Code](codex/from_claude_code.md) maps one tool's names onto the other's.
+- [Spec-Driven Development](spec_driven_development.md) helps when a change needs written acceptance criteria across several steps.
+
+!!! warning "Read community configs before you import them"
+    Collections such as [AITmpl](https://www.aitmpl.com/agents) and [Playbooks](https://playbooks.com/) are good starting points for settings and reusable instructions. Read their commands, hooks, and integration requirements first, and keep only the parts that match how you work.
 
 ## Local inference and serving
 
-**Ollama** is a starting point for experimenting with models on your own machine. **vLLM** is an option for serving supported models with attention to throughput and concurrent requests. Check model support and hardware requirements in their official docs before choosing a runtime: [Ollama documentation](https://docs.ollama.com/) and [vLLM documentation](https://docs.vllm.ai/en/latest/).
+- **Ollama** is for trying models on your own machine.
+- **vLLM** is for serving supported models to many users at once, with attention to throughput.
 
-Before downloading or deploying a model, record:
+Check model support and hardware requirements in the official docs before you choose: [Ollama documentation](https://docs.ollama.com/) and [vLLM documentation](https://docs.vllm.ai/en/latest/).
 
-- The exact model identifier, revision, license, and quantization.
-- Available RAM or GPU memory, intended context length, and request concurrency.
-- A small set of representative prompts with expected behavior.
-- Measured latency and answer quality on your hardware.
+Before you download or deploy a model, write down:
 
-Model weights are only part of memory usage; context and concurrent requests also consume capacity. Compare candidates using the same workload. A smaller model that meets the task's criteria can be more useful than a larger model that exceeds the deployment budget.
+- The exact model name, revision, license, and quantization.
+- Your RAM or GPU memory, the context length you need, and how many requests run at once.
+- A few typical prompts and the answers you expect.
+- The latency and answer quality you measured on your hardware.
 
-Use [Hugging Face model cards](https://huggingface.co/docs/hub/model-cards) to inspect intended uses and limitations. For a shared service, add authentication, request limits, monitoring, and a recovery procedure; [Running a Server](../../software/tool_tip/server_operations.md) covers the operational groundwork.
+!!! tip "Memory is more than the model file"
+    The context window and parallel requests also use memory. Compare candidates on the same workload. A smaller model that meets your criteria is often more useful than a bigger one that breaks your budget.
+
+Read the [Hugging Face model card](https://huggingface.co/docs/hub/model-cards) to see a model's intended uses and limits. If other people will use the service, add authentication, request limits, monitoring, and a recovery plan. [Running a Server](../../software/tool_tip/server_operations.md) covers the basics.
 
 ## Evaluate before expanding
 
-Start with a small versioned dataset of real tasks: ordinary inputs, empty inputs, ambiguous requests, and known failures. Define an expected answer or observable property for each case before tuning prompts.
+Start with a small, versioned set of real tasks. Include normal inputs, empty inputs, ambiguous requests, and known failures. Write down the expected answer, or a property you can check, for each case **before** you tune prompts.
 
-| Dimension | Example check |
+| What to check | Example |
 |---|---|
 | Correctness | Extracted fields match a labeled example |
-| Format | Output parses and satisfies the required schema |
-| Grounding | Claims are supported by the supplied reference material |
-| Tool behavior | The assistant selects the intended tool and valid arguments |
+| Format | The output parses and matches the required schema |
+| Grounding | Claims are backed by the reference material you supplied |
+| Tool use | The assistant picks the right tool with valid arguments |
 | Failure handling | Missing information produces a useful fallback |
-| Performance | Latency and token use remain within the task's budget |
+| Performance | Latency and token use stay within budget |
 
-[Promptfoo](https://www.promptfoo.dev/docs/intro/) supports comparing prompts and models using test cases and assertions. Use deterministic checks where possible and human review for judgments that require interpretation. If you use a model as a judge, test that judge against examples you have already labeled.
+[Promptfoo](https://www.promptfoo.dev/docs/intro/) compares prompts and models using test cases and assertions.
 
-Keep a baseline and change one major variable at a time. Record the prompt version, model configuration, dataset revision, and result. Repeat enough cases to see whether the improvement survives variation; a single impressive response is not a regression suite.
+- Use automatic checks wherever you can, and human review for judgment calls.
+- If a model grades the answers (*LLM as a judge*), first test that judge on examples you already labeled.
+- Keep a baseline, and change one big thing at a time.
+- Record the prompt version, model settings, dataset version, and result for every run.
+
+!!! note "One good answer is not a test suite"
+    Run enough cases to see whether an improvement holds up across different inputs.
 
 ## Track and deploy
 
-[MLflow](https://mlflow.org/docs/latest/) provides experiment tracking and tools for tracing and evaluating AI applications. Use tracking when you need to explain which configuration produced a result or where a request failed. Decide what data may be stored in traces before collecting real user prompts or retrieved documents.
+[MLflow](https://mlflow.org/docs/latest/) tracks experiments and can trace and evaluate AI applications. Use tracking when you need to explain which settings produced a result, or where a request failed.
 
-A practical release loop:
+!!! warning "Decide what traces may store"
+    Traces can capture real user prompts and retrieved documents. Decide what you are allowed to store before you collect them.
 
-1. Version the application, prompt, and evaluation dataset.
-2. Run application tests and the evaluation suite against the proposed configuration.
+A simple release loop:
+
+1. Version the application, the prompt, and the evaluation dataset.
+2. Run the application tests and the evaluation suite on the new configuration.
 3. Compare quality, latency, and cost with the baseline.
-4. Deploy a known version with a rollback path.
-5. Inspect failures and add representative cases to the evaluation set.
+4. Deploy a known version, with a way to roll back.
+5. Look at the failures and add typical ones to the evaluation set.
 
-[CI/CD Platforms](../../software/tool_tip/cicd.md) covers build and deployment automation. Keep credentials in environment variables or the deployment platform's secret store. Document variable names and placeholder values without committing keys.
+[CI/CD Platforms](../../software/tool_tip/cicd.md) covers build and deployment automation. Keep credentials in environment variables or the platform's secret store. Document the variable names with placeholder values, and never commit keys.
 
 ## A minimal starting setup
 
-For **AI-assisted software development**, start with your normal toolchain, one coding assistant, repository instructions, and executable checks. For **an AI application**, start with one model interface, a small evaluation dataset, and recorded results. Add retrieval, orchestration frameworks, self-hosting, or more agents when a measured requirement calls for them.
+- **For AI-assisted software development:** your normal toolchain, one coding assistant, repository instructions, and commands that check the work.
+- **For an AI application:** one model interface, a small evaluation dataset, and recorded results.
+
+Add retrieval, orchestration frameworks, self-hosting, or more agents only when a measured requirement calls for them.

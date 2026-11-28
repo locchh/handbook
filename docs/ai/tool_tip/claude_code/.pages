@@ -1,0 +1,13 @@
+nav:
+  - Overview: index.md
+  - The Harness: harness.md
+  - "1. Manage Context": context.md
+  - "2. Plan vs. Execute": permissions.md
+  - "3. Close the Loop": loops.md
+  - "4. Skills and Plugins": skills.md
+  - "4.1 The Ralph Loop": ralph_loop.md
+  - "5. Multiple Agents": multi_agent.md
+  - "6. Reach Outside the Repo": integrations.md
+  - "7. Avoid the Sharp Edges": sharp_edges.md
+  - Keeping Up: ecosystem.md
+  - Reference: reference.md

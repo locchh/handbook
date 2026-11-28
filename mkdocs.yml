@@ -50,8 +50,13 @@ markdown_extensions:
 # Loading a second copy makes Material reuse that older global instead of its
 # own bundled version, and the extra startOnLoad/run pass throws on every page
 # that has a diagram.
+extra_css:
+  - stylesheets/extra.css
+
 extra_javascript:
   - javascripts/mathjax-init.js
+  - javascripts/anchor-redirects-map.js
+  - javascripts/anchor-redirects.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 # Plugins
@@ -103,6 +108,8 @@ plugins:
           - ai/index.md
           - ai/basics/*.md
           - ai/tool_tip/*.md
+          - ai/tool_tip/claude_code/*.md
+          - ai/tool_tip/codex/*.md
         Reference:
           - index.md
           - about.md

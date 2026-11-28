@@ -59,7 +59,7 @@ Concretely, that means knowing how to:
 
 There's a meta-skill layered on top: agentic coding is moving fast, so being good at it means not only knowing today's practices but having a **routine for trying new tools and revising your workflow** as best practice shifts.
 
-**In this handbook:** [Claude Code](../tool_tip/claude_code.md) and [Codex](../tool_tip/codex.md) each work through all six of these in one tool — reading them side by side shows which knowledge transfers and which is tool-shaped; [Spec-Driven Development](../tool_tip/spec_driven_development.md), [AI Tools](../tool_tip/tools.md), and [Tips → Pair-Coding with AI](../../software/tool_tip/tips.md) cover the rest.
+**In this handbook:** [Claude Code](../tool_tip/claude_code/index.md) and [Codex](../tool_tip/codex/index.md) each work through all six of these in one tool — reading them side by side shows which knowledge transfers and which is tool-shaped; [Spec-Driven Development](../tool_tip/spec_driven_development.md), [AI Tools](../tool_tip/tools.md), and [Tips → Pair-Coding with AI](../../software/tool_tip/tips.md) cover the rest.
 
 ## 4. Shaping the Build
 
