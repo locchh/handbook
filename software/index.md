@@ -49,6 +49,7 @@ Welcome to the Software Engineering section of my handbook. It is grouped the wa
 - **[Machine Setup](https://locchh.github.io/handbook/software/tool_tip/machine_setup/index.md)** - Getting a fresh Linux box ready for development.
 - **[Running a Server](https://locchh.github.io/handbook/software/tool_tip/server_operations/index.md)** - Sizing a VPS, the USE method, disk and inode exhaustion, and triage runbooks.
 - **[CI/CD Platforms](https://locchh.github.io/handbook/software/tool_tip/cicd/index.md)** - GitLab CI, GitHub Actions, Azure Pipelines, Jenkins, and Vercel: config files, connection mechanisms, secrets, and runner resources.
+- **[Documentation Site Generators](https://locchh.github.io/handbook/software/tool_tip/docs_site_generators/index.md)** - MkDocs Material, Starlight, Docusaurus, VitePress, Nextra, Mintlify, and GitBook compared.
 - **[Frontend Toolchain](https://locchh.github.io/handbook/software/tool_tip/frontend_tools/index.md)** - A 2026 frontend stack: six dropped tools, what replaced them, and why.
 - **[Linux Commands](https://locchh.github.io/handbook/software/tool_tip/linux_commands/index.md)** - Command reference: files, network, processes, Git, Docker, and Kubernetes.
 - **[tmux Cheatsheet](https://locchh.github.io/handbook/software/tool_tip/tmux/index.md)** - Sessions, panes, and windows for resilient remote work.

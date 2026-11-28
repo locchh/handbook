@@ -2,234 +2,322 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://locchh.github.io/handbook/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/about/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/ai/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/ai/basics/concepts/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/ai/basics/landscape/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/ai/basics/posts/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/ai/basics/skills_map/</loc>
-         <lastmod>2026-11-04</lastmod>
-    </url>
-    <url>
-         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/</loc>
-         <lastmod>2026-11-04</lastmod>
-    </url>
-    <url>
-         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/ai/tool_tip/spec_driven_development/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/ai/tool_tip/tools/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/context/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/ecosystem/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/harness/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/integrations/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/loops/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/multi_agent/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/permissions/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/ralph_loop/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/reference/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/sharp_edges/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/claude_code/skills/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/context/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/from_claude_code/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/harness/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/integrations/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/loops/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/multi_agent/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/permissions/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/reference/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/sharp_edges/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/ai/tool_tip/codex/skills/</loc>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/analytics/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/big_data/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/data_engineering/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/data_governance/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/data_modeling/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/data_quality/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/data_security/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/databases/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/introduction_to_data/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/posts/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/data/basics/visualization/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/terms/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/career/becoming_senior/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/career/books/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/career/posts/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/career/senior_curriculum/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/career/study_guide/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/design/architecture/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/design/principles/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/design/system_design/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/design/tech_stacks/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/foundations/algorithms/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/foundations/concurrency/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/foundations/debugging/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/foundations/error_handling/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/foundations/fundamentals/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/foundations/styles/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/process/code_review/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/process/delivery_metrics/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/process/git/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/process/lifecycle/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/process/methodologies/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/process/sdlc_documents/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/process/work_items/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/systems/apis/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/systems/networking/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/systems/security/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/cicd/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://locchh.github.io/handbook/software/tool_tip/docs_site_generators/</loc>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/frontend_tools/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/linux_commands/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/machine_setup/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/server_operations/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/tips/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/tmux/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://locchh.github.io/handbook/software/tool_tip/tools/</loc>
-         <lastmod>2026-11-04</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
 </urlset>

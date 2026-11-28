@@ -1,0 +1,4680 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A handbook about Software Engineering, Data and AI">
+      
+      
+        <meta name="author" content="locch">
+      
+      
+        <link rel="canonical" href="https://locchh.github.io/handbook/ai/tool_tip/claude_code/ralph_loop/">
+      
+      
+        <link rel="prev" href="../skills/">
+      
+      
+        <link rel="next" href="../multi_agent/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>4.1 The Ralph Loop - Software Handbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto Mono";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+    <link rel="alternate" type="text/markdown" title="Markdown" href="https://locchh.github.io/handbook/ai/tool_tip/claude_code/ralph_loop/index.md">
+  
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#41-the-ralph-loop" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Software Handbook" class="md-header__button md-logo" aria-label="Software Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Software Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.1 The Ralph Loop
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/locchh/handbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    locchh/handbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Software Handbook" class="md-nav__button md-logo" aria-label="Software Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Software Handbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/locchh/handbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    locchh/handbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../software/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/foundations/fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/foundations/algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Structures & Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/foundations/concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/foundations/error_handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/foundations/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/foundations/styles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Styles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design & Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Design & Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/design/principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/design/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/design/system_design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/design/tech_stacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tech Stacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking, APIs & Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking, APIs & Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/systems/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/systems/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/systems/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process & Delivery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Process & Delivery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/process/methodologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Philosophies & Methodologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/process/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/process/work_items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work Items & Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/process/sdlc_documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDLC Documents & Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/process/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git: Merge vs Rebase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/process/code_review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/process/delivery_metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery & Productivity Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Career & Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Career & Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/career/becoming_senior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Becoming Senior
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/career/senior_curriculum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Senior Curriculum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/career/study_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/career/books/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Books
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/career/posts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool/Tip
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tool/Tip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/machine_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/server_operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running a Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/cicd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI/CD Platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/docs_site_generators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation Site Generators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/frontend_tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend Toolchain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/linux_commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/tool_tip/tmux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tmux Cheatsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../software/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/introduction_to_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction to Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/data_modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Modelling & Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/databases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Databases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/data_engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/data_quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Quality & Cleansing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/data_governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Governance & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/data_security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Classification & Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/analytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Analytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/big_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Big Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../data/basics/posts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../basics/concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../basics/skills_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The AI Engineering Skills Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../basics/landscape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The LLM Landscape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../basics/posts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool/Tip
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tool/Tip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec_driven_development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spec-Driven Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claude Code
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3_3" id="__nav_4_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Claude Code
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Harness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Manage Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Plan vs. Execute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Close the Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Skills and Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1 The Ralph Loop
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1 The Ralph Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why It Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vocabulary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-simple-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Simple Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-enhanced-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Enhanced Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ralph-loop-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Ralph Loop Plugin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Ralph Loop Plugin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plugin-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-stop-hook-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Stop Hook Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-it-fits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When It Fits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#philosophy-and-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Philosophy and Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-ways-to-keep-it-going" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four Ways to Keep It Going
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Four Ways to Keep It Going">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#original-ralph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Original Ralph
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ralph-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /ralph-loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /goal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi_agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Multiple Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Reach Outside the Repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sharp_edges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Avoid the Sharp Edges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keeping Up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../codex/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3_4" id="__nav_4_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Codex
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/from_claude_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coming from Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Harness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Manage Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Plan vs. Execute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Close the Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Skills and Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/multi_agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Multiple Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Reach Outside the Repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/sharp_edges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Avoid the Sharp Edges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../codex/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why It Works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vocabulary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-simple-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Simple Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-enhanced-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Enhanced Loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ralph-loop-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Ralph Loop Plugin
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Ralph Loop Plugin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plugin-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-stop-hook-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Stop Hook Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-it-fits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When It Fits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#philosophy-and-best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Philosophy and Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-ways-to-keep-it-going" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four Ways to Keep It Going
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Four Ways to Keep It Going">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#original-ralph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Original Ralph
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ralph-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /ralph-loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /goal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+<a href="index.md" title="View this page as Markdown (for LLMs)" class="md-content__button md-icon" type="text/markdown">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.56 18H3.44C2.65 18 2 17.37 2 16.59V7.41C2 6.63 2.65 6 3.44 6h17.12c.79 0 1.44.63 1.44 1.41v9.18c0 .78-.65 1.41-1.44 1.41M3.44 6.94c-.26 0-.48.21-.48.47v9.19c0 .25.22.46.48.46h17.12c.26 0 .48-.21.48-.46V7.41c0-.26-.22-.47-.48-.47zm1.45 8.25V8.81h1.92l1.92 2.35 1.92-2.35h1.93v6.38h-1.93v-3.66l-1.92 2.35-1.92-2.35v3.66zm12.01 0-2.9-3.1h1.94V8.81h1.92v3.28h1.93z"/></svg>
+</a>
+
+<h1 id="41-the-ralph-loop">4.1 The Ralph Loop<a class="headerlink" href="#41-the-ralph-loop" title="Permanent link">&para;</a></h1>
+<p>The Ralph Loop feeds the <em>same</em> prompt to the agent over and over. The agent improves by seeing its own previous work in the files and git history. This page covers the technique, the official plugin, and three other ways to keep the agent working without babysitting.</p>
+<div class="admonition abstract">
+<p class="admonition-title">At a glance</p>
+<ul>
+<li>The technique comes from <a href="https://ghuntley.com/ralph/">Geoffrey Huntley</a>. It is naive persistence as a design principle.</li>
+<li>With the same prompt, failures are predictable. So you can tune the prompt until it succeeds.</li>
+<li>Specs and an <code>IMPLEMENTATION_PLAN.md</code> on disk carry state between iterations. Each iteration starts with a fresh context.</li>
+<li>Your job is <em>environment engineer</em>: watch the loop, then add guardrails and signals.</li>
+<li>The <a href="#the-ralph-loop-plugin">Ralph Loop plugin</a> runs the loop inside your current session with a <code>Stop</code> hook.</li>
+<li>Always set an escape hatch, such as <code>--max-iterations</code>.</li>
+</ul>
+</div>
+<h2 id="why-it-works">Why It Works<a class="headerlink" href="#why-it-works" title="Permanent link">&para;</a></h2>
+<p>The philosophy that makes it click:</p>
+<blockquote>
+<p>The technique is "deterministically bad in an undeterministic world" — failures are predictable, which enables systematic improvement through prompt tuning.</p>
+</blockquote>
+<p>With the same prompt, the model fails for roughly deterministic reasons. So you can improve the prompt and help it succeed.</p>
+<p>That is easier to understand, and more durable, than a lucky one-shot success you can't reproduce next time.</p>
+<h2 id="vocabulary">Vocabulary<a class="headerlink" href="#vocabulary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Job to be Done (JTBD)</em></td>
+<td>A high-level user need or outcome</td>
+</tr>
+<tr>
+<td><em>Topic of Concern</em></td>
+<td>A distinct aspect or component within a JTBD</td>
+</tr>
+<tr>
+<td><em>Spec</em></td>
+<td>A requirements doc for one topic of concern (<code>specs/FILENAME.md</code>)</td>
+</tr>
+<tr>
+<td><em>Task</em></td>
+<td>A unit of work derived from comparing specs to code</td>
+</tr>
+</tbody>
+</table>
+<p>The terms nest. Specs are larger than tasks.</p>
+<ul>
+<li>One JTBD has many topics of concern.</li>
+<li>One topic gets one spec.</li>
+<li>One spec yields many tasks.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    A["JTBD&lt;br/&gt;help designers create mood boards"] --&gt; B[Topics:&lt;br/&gt;image collection · colour extraction ·&lt;br/&gt;layout · sharing]
+    B --&gt; C[One spec file&lt;br/&gt;per topic]
+    C --&gt; D[Many tasks in the&lt;br/&gt;implementation plan]</code></pre>
+<p>For example: the JTBD "help designers create mood boards" has the topics image collection, colour extraction, layout, and sharing. Each topic gets one spec file. Together they produce many tasks in the implementation plan.</p>
+<h2 id="project-structure">Project Structure<a class="headerlink" href="#project-structure" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>project-root/
+├── loop.sh                         # Ralph loop script
+├── PROMPT_build.md                 # Build mode instructions
+├── PROMPT_plan.md                  # Plan mode instructions
+├── AGENTS.md                       # Operational guide loaded each iteration
+├── IMPLEMENTATION_PLAN.md          # Prioritized task list (generated by Ralph)
+├── specs/                          # Requirement specs (one per JTBD topic)
+│   ├── [jtbd-topic-a].md
+│   └── [jtbd-topic-b].md
+├── src/                            # Application source code
+└── src/lib/                        # Shared utilities &amp; components
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loop.sh</code></td>
+<td>The outer script that orchestrates iterations</td>
+</tr>
+<tr>
+<td><code>PROMPT_build.md</code> / <code>PROMPT_plan.md</code></td>
+<td>The instruction set for each iteration, one per mode</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>The single canonical "heart of the loop": a concise, operational how-to-run/build guide</td>
+</tr>
+<tr>
+<td><code>IMPLEMENTATION_PLAN.md</code></td>
+<td>A prioritised bullet list, generated by Ralph from gap analysis (specs vs. code)</td>
+</tr>
+<tr>
+<td><code>specs/</code></td>
+<td>One markdown file per topic of concern. The source of truth for what should be built</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="https://github.com/ghuntley/how-to-ralph-wiggum">how-to-ralph-wiggum</a> repository for the full templates.</p>
+<h2 id="the-workflow">The Workflow<a class="headerlink" href="#the-workflow" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    A[Idea] --&gt; B[Break into topics]
+    B --&gt; C["Write specs/*.md"]
+    C --&gt; D["PLANNING MODE&lt;br/&gt;Read specs + code&lt;br/&gt;Write IMPLEMENTATION_PLAN.md"]
+
+    subgraph subE[BUILDING MODE]
+        E[Read specs + plan] --&gt; F[Pick a task]
+        F --&gt; G[Implement]
+        G --&gt; H{Tests pass?}
+        H -- No --&gt; G
+        H -- Yes --&gt; I[Commit + update plan]
+    end
+
+    D --&gt; E
+    I --&gt; J[Context cleared]
+    J --&gt; K{Plan done?}
+    K -- No --&gt; E
+    K -- Yes --&gt; L[Done]</code></pre>
+<p>The work runs in three phases.</p>
+<p><strong>Phase 1: define requirements.</strong> Do this in an LLM conversation, in brainstorming mode.</p>
+<ol>
+<li>Discuss ideas.</li>
+<li>Identify JTBDs.</li>
+<li>Break each JTBD into topics of concern.</li>
+<li>Use subagents to load information from URLs into context.</li>
+<li>Have a subagent write <code>specs/FILENAME.md</code> for each topic.</li>
+</ol>
+<p><strong>Phase 2: planning mode loop.</strong> No implementation happens here.</p>
+<ol>
+<li>Subagents study <code>specs/*</code> and the existing <code>/src</code>.</li>
+<li>They compare specs against code (gap analysis).</li>
+<li>They create or update <code>IMPLEMENTATION_PLAN.md</code> with prioritised tasks.</li>
+</ol>
+<p><strong>Phase 3: building mode loop.</strong> Each iteration does one task.</p>
+<ol>
+<li><strong>Orient:</strong> subagents study <code>specs/*</code>.</li>
+<li>Read <code>IMPLEMENTATION_PLAN.md</code>.</li>
+<li>Select the most important task.</li>
+<li>Investigate the relevant <code>/src</code> with subagents. The principle: "don't assume it isn't implemented".</li>
+<li>Implement, with N subagents doing file operations.</li>
+<li>Validate, with one subagent running build and tests as backpressure (checks that reject bad output; see <a href="../loops/#verification-as-backpressure">Verification as Backpressure</a>).</li>
+<li>Mark the task done in the plan. Note discoveries or bugs.</li>
+<li>Update <code>AGENTS.md</code> if there were operational learnings.</li>
+<li>Commit.</li>
+</ol>
+<p>The loop then ends and context is cleared. The next iteration starts fresh.</p>
+<h2 id="the-simple-loop">The Simple Loop<a class="headerlink" href="#the-simple-loop" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="w"> </span>:<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>cat<span class="w"> </span>PROMPT.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>claude<span class="w"> </span>--dangerously-skip-permissions<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title"><code>--dangerously-skip-permissions</code></p>
+<p>This flag auto-approves every tool call. Run the loop only somewhere you can throw away. See <a href="../sharp_edges/#skip-permissions-only-in-throwaway-environments">Skip Permissions Only in Throwaway Environments</a>.</p>
+</div>
+<p>The mechanism:</p>
+<ol>
+<li>The bash loop feeds <code>PROMPT.md</code> to Claude.</li>
+<li><code>PROMPT.md</code> instructs: "Study <code>specs/</code>, <code>src/</code>, and <code>IMPLEMENTATION_PLAN.md</code>, choose the most important thing, do it, and update <code>IMPLEMENTATION_PLAN.md</code>."</li>
+<li>The agent completes one task, updates the plan on disk, commits, and exits.</li>
+<li>The loop restarts immediately with a fresh context window.</li>
+<li>The agent reads the updated plan and picks the next most important thing.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">The key insight</p>
+<p><code>IMPLEMENTATION_PLAN.md</code> persists on disk between iterations. It acts as shared state between otherwise isolated executions.</p>
+<p>Each iteration deterministically loads the same files (<code>PROMPT.md</code>, <code>AGENTS.md</code>, <code>specs/*</code>). It reads the current state from disk.</p>
+</div>
+<h2 id="the-enhanced-loop">The Enhanced Loop<a class="headerlink" href="#the-enhanced-loop" title="Permanent link">&para;</a></h2>
+<p>The enhanced loop wraps the core loop with three additions:</p>
+<ul>
+<li>mode selection (plan or build)</li>
+<li>a max-iterations cap</li>
+<li>a git push after each pass</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Mode</th>
+<th>Iterations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./loop.sh</code></td>
+<td>Build</td>
+<td>Unlimited</td>
+</tr>
+<tr>
+<td><code>./loop.sh 20</code></td>
+<td>Build</td>
+<td>Max 20</td>
+</tr>
+<tr>
+<td><code>./loop.sh plan</code></td>
+<td>Plan</td>
+<td>Unlimited</td>
+</tr>
+<tr>
+<td><code>./loop.sh plan 5</code></td>
+<td>Plan</td>
+<td>Max 5</td>
+</tr>
+</tbody>
+</table>
+<details class="example">
+<summary>Full <code>loop.sh</code> script</summary>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># Usage: ./loop.sh [plan] [max_iterations]</span>
+<span class="c1"># Examples:</span>
+<span class="c1">#   ./loop.sh              # Build mode, unlimited iterations</span>
+<span class="c1">#   ./loop.sh 20           # Build mode, max 20 iterations</span>
+<span class="c1">#   ./loop.sh plan         # Plan mode, unlimited iterations</span>
+<span class="c1">#   ./loop.sh plan 5       # Plan mode, max 5 iterations</span>
+
+<span class="c1"># Parse arguments</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plan"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">MODE</span><span class="o">=</span><span class="s2">"plan"</span>
+<span class="w">    </span><span class="nv">PROMPT_FILE</span><span class="o">=</span><span class="s2">"PROMPT_plan.md"</span>
+<span class="w">    </span><span class="nv">MAX_ITERATIONS</span><span class="o">=</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="nv">0</span><span class="si">}</span>
+<span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">MODE</span><span class="o">=</span><span class="s2">"build"</span>
+<span class="w">    </span><span class="nv">PROMPT_FILE</span><span class="o">=</span><span class="s2">"PROMPT_build.md"</span>
+<span class="w">    </span><span class="nv">MAX_ITERATIONS</span><span class="o">=</span><span class="nv">$1</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="nv">MODE</span><span class="o">=</span><span class="s2">"build"</span>
+<span class="w">    </span><span class="nv">PROMPT_FILE</span><span class="o">=</span><span class="s2">"PROMPT_build.md"</span>
+<span class="w">    </span><span class="nv">MAX_ITERATIONS</span><span class="o">=</span><span class="m">0</span>
+<span class="k">fi</span>
+
+<span class="nv">ITERATION</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">CURRENT_BRANCH</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>branch<span class="w"> </span>--show-current<span class="k">)</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Mode:   </span><span class="nv">$MODE</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Prompt: </span><span class="nv">$PROMPT_FILE</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Branch: </span><span class="nv">$CURRENT_BRANCH</span><span class="s2">"</span>
+<span class="o">[</span><span class="w"> </span><span class="nv">$MAX_ITERATIONS</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Max:    </span><span class="nv">$MAX_ITERATIONS</span><span class="s2"> iterations"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$PROMPT_FILE</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error: </span><span class="nv">$PROMPT_FILE</span><span class="s2"> not found"</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+<span class="k">while</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$MAX_ITERATIONS</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$ITERATION</span><span class="w"> </span>-ge<span class="w"> </span><span class="nv">$MAX_ITERATIONS</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Reached max iterations: </span><span class="nv">$MAX_ITERATIONS</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">break</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="c1"># -p                             headless mode (non-interactive, reads stdin)</span>
+<span class="w">    </span><span class="c1"># --dangerously-skip-permissions auto-approve all tool calls</span>
+<span class="w">    </span><span class="c1"># --output-format=stream-json    structured output for logging/monitoring</span>
+<span class="w">    </span><span class="c1"># --model opus                   complex reasoning for task selection;</span>
+<span class="w">    </span><span class="c1">#                                'sonnet' works in build mode when the plan is clear</span>
+<span class="w">    </span><span class="c1"># --verbose                      detailed execution logging</span>
+<span class="w">    </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$PROMPT_FILE</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>claude<span class="w"> </span>-p<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>--dangerously-skip-permissions<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>--output-format<span class="o">=</span>stream-json<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>--model<span class="w"> </span>opus<span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>--verbose
+
+<span class="w">    </span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span><span class="s2">"</span><span class="nv">$CURRENT_BRANCH</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Failed to push. Creating remote branch..."</span>
+<span class="w">        </span>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span><span class="s2">"</span><span class="nv">$CURRENT_BRANCH</span><span class="s2">"</span>
+<span class="w">    </span><span class="o">}</span>
+
+<span class="w">    </span><span class="nv">ITERATION</span><span class="o">=</span><span class="k">$((</span><span class="nv">ITERATION</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="k">))</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"\n\n======================== LOOP </span><span class="nv">$ITERATION</span><span class="s2"> ========================\n"</span>
+<span class="k">done</span>
+</code></pre></div>
+</details>
+<p>The flags passed to <code>claude</code> in each pass:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-p</code></td>
+<td>Headless mode (non-interactive, reads stdin)</td>
+</tr>
+<tr>
+<td><code>--dangerously-skip-permissions</code></td>
+<td>Auto-approve all tool calls</td>
+</tr>
+<tr>
+<td><code>--output-format=stream-json</code></td>
+<td>Structured output for logging and monitoring</td>
+</tr>
+<tr>
+<td><code>--model opus</code></td>
+<td>Complex reasoning for task selection. <code>sonnet</code> works in build mode when the plan is clear</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>Detailed execution logging</td>
+</tr>
+</tbody>
+</table>
+<h2 id="key-principles">Key Principles<a class="headerlink" href="#key-principles" title="Permanent link">&para;</a></h2>
+<p><strong>Context is everything.</strong></p>
+<ul>
+<li>You have roughly 176K usable tokens. Usage is optimal at 40–60%, the "smart zone".</li>
+<li>Spawn subagents to offload work and keep the main context for coordination. Each subagent gets around 156 KB of isolated context, which is garbage-collected after use.</li>
+<li>Keep specs concise. Verbose inputs degrade determinism.</li>
+<li>Markdown beats JSON for token efficiency.</li>
+</ul>
+<p><strong>Steer with patterns and backpressure.</strong></p>
+<ul>
+<li><strong>Upstream:</strong> load the same files (<code>PROMPT.md</code> + <code>AGENTS.md</code>) every iteration. That is about 5K tokens for specs.</li>
+<li><strong>Downstream:</strong> use tests, lints, type checks, and builds to reject invalid output.</li>
+<li><code>AGENTS.md</code> carries the project-specific commands, so the prompt itself stays generic.</li>
+</ul>
+<p><strong>Let Ralph ralph.</strong></p>
+<ul>
+<li>Trust the agent to self-correct through iteration. Don't over-prescribe.</li>
+<li>Embrace eventual consistency. Let the plan and priorities emerge across loops.</li>
+</ul>
+<p><strong>Move outside the loop.</strong></p>
+<ul>
+<li>Your role is <em>environment engineer</em>, not participant.</li>
+<li>Observe patterns and identify friction. Add guardrails and signals that help future iterations succeed.</li>
+<li>The plan is disposable. When it's wrong, regenerate it. Don't force a flawed strategy through.</li>
+</ul>
+<h2 id="the-ralph-loop-plugin">The Ralph Loop Plugin<a class="headerlink" href="#the-ralph-loop-plugin" title="Permanent link">&para;</a></h2>
+<p>The <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop">official plugin</a> brings the technique into your <em>current</em> session. It uses a <code>Stop</code> hook instead of an external bash loop, so context isn't thrown away each turn. (A <code>Stop</code> hook is a script that runs when Claude tries to finish its turn; see <a href="../loops/#hooks">Hooks</a>.)</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w">       </span><span class="c1"># open interactive mode</span>
+/plugin<span class="w">      </span><span class="c1"># open the plugin menu, choose "Ralph Loop"</span>
+</code></pre></div>
+<p>Each iteration:</p>
+<ol>
+<li>Claude receives the same prompt.</li>
+<li>It works on the task, modifying files.</li>
+<li>It tries to exit.</li>
+<li>The stop hook intercepts and feeds the prompt again.</li>
+<li>Claude sees its previous work in the files.</li>
+<li>It iterates toward completion.</li>
+</ol>
+<h3 id="plugin-files">Plugin Files<a class="headerlink" href="#plugin-files" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/setup-ralph-loop.sh</code></td>
+<td>Parses CLI args, creates the state file, outputs the initial prompt</td>
+</tr>
+<tr>
+<td><code>hooks/stop-hook.sh</code></td>
+<td>The core engine — intercepts session exit and feeds the prompt back</td>
+</tr>
+<tr>
+<td><code>hooks/hooks.json</code></td>
+<td>Registers the stop hook on the <code>Stop</code> event</td>
+</tr>
+<tr>
+<td><code>commands/ralph-loop.md</code></td>
+<td>The <code>/ralph-loop</code> command — runs setup, then hands off to Claude</td>
+</tr>
+<tr>
+<td><code>commands/cancel-ralph.md</code></td>
+<td>The <code>/cancel-ralph</code> command — removes the state file to cancel</td>
+</tr>
+<tr>
+<td><code>commands/help.md</code></td>
+<td>Explains the plugin</td>
+</tr>
+</tbody>
+</table>
+<h3 id="startup">Startup<a class="headerlink" href="#startup" title="Permanent link">&para;</a></h3>
+<p><code>/ralph-loop "prompt" --max-iterations N --completion-promise "TEXT"</code> runs <code>setup-ralph-loop.sh</code>. The script validates the arguments and creates <code>.claude/ralph-loop.local.md</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nn">---</span>
+<span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">iteration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">session_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;session_id&gt;</span>
+<span class="nt">max_iterations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+<span class="nt">completion_promise</span><span class="p">:</span><span class="w"> </span><span class="s">"DONE"</span>
+<span class="nt">started_at</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-03-17T..."</span>
+<span class="nn">---</span>
+<span class="l l-Scalar l-Scalar-Plain">&lt;the user's prompt&gt;</span>
+</code></pre></div>
+<h3 id="the-stop-hook-logic">The Stop Hook Logic<a class="headerlink" href="#the-stop-hook-logic" title="Permanent link">&para;</a></h3>
+<p>When Claude tries to exit, the <code>Stop</code> hook fires and runs these checks in order:</p>
+<ol>
+<li><strong>State file.</strong> Does <code>.claude/ralph-loop.local.md</code> exist? If not, allow the exit.</li>
+<li><strong>Session isolation.</strong> Compare <code>session_id</code> in the state file with <code>$HOOK_INPUT.session_id</code>. If a different session started the loop, allow the exit. This stops the hook hijacking other Claude sessions in the same project.</li>
+<li><strong>Valid state.</strong> Check that <code>iteration</code> and <code>max_iterations</code> are numeric. This guards against corrupted state.</li>
+<li><strong>Max iterations.</strong> If <code>iteration &gt;= max_iterations</code>, delete the state file and allow the exit.</li>
+<li><strong>Transcript.</strong> Read the JSONL transcript and extract the last assistant text block.</li>
+<li><strong>Completion promise.</strong> A Perl regex looks for <code>&lt;promise&gt;TEXT&lt;/promise&gt;</code> in that output. On a match, exit cleanly.</li>
+<li><strong>Continue.</strong> Otherwise, increment the iteration. Update the state file atomically via a temp file plus <code>mv</code>. Then output:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"block"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;the original prompt&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"systemMessage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"🔄 Ralph iteration 2 | To stop: output &lt;promise&gt;DONE&lt;/promise&gt;"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>"decision": "block"</code> prevents Claude from exiting. <code>"reason"</code> becomes the prompt fed back as its next task.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["/ralph-loop prompt --max-iterations N --completion-promise TEXT"] --&gt; B["setup-ralph-loop.sh validates args"]
+    B --&gt; C["Create .claude/ralph-loop.local.md&lt;br/&gt;iteration · max_iterations ·&lt;br/&gt;completion_promise · session_id · prompt"]
+    C --&gt; D[Claude works on the task]
+    D --&gt; E[Claude tries to exit]
+    E --&gt; F[stop-hook.sh fires]
+
+    subgraph HOOK[Stop Hook Logic]
+        F --&gt; G{State file exists?}
+        G -- No --&gt; H[Allow exit]
+        G -- Yes --&gt; I{Same session_id?}
+        I -- No --&gt; H
+        I -- Yes --&gt; J{Max iterations reached?}
+        J -- Yes --&gt; K[Delete state file]
+        K --&gt; H
+        J -- No --&gt; L["Read transcript JSONL&lt;br/&gt;extract last assistant text"]
+        L --&gt; M{"&amp;lt;promise&amp;gt; tag matches?"}
+        M -- Yes --&gt; K
+        M -- No --&gt; N["Increment iteration&lt;br/&gt;update state file atomically"]
+        N --&gt; O["Output decision: block&lt;br/&gt;reason: same prompt&lt;br/&gt;systemMessage: iteration info"]
+    end
+
+    O --&gt; P[Claude Code blocks the exit&lt;br/&gt;and injects the prompt as the next message]
+    P --&gt; D
+    H --&gt; Q[Session ends]</code></pre>
+<h3 id="key-design-decisions">Key Design Decisions<a class="headerlink" href="#key-design-decisions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The same prompt every iteration</td>
+<td>Improvement comes from Claude seeing its own modified files and git history, not from the prompt changing</td>
+</tr>
+<tr>
+<td>State in a project-scoped file</td>
+<td><code>.claude/ralph-loop.local.md</code>. The <code>.local.md</code> suffix signals it's gitignored</td>
+</tr>
+<tr>
+<td>Session isolation</td>
+<td>Via the <code>session_id</code> field</td>
+</tr>
+<tr>
+<td>Atomic state updates</td>
+<td>A temp file plus <code>mv</code> prevents corruption while incrementing the counter</td>
+</tr>
+<tr>
+<td>Completion via <code>&lt;promise&gt;</code> tags</td>
+<td>Claude must output <code>&lt;promise&gt;DONE&lt;/promise&gt;</code>, and only when it's genuinely true. Exact string matching with <code>=</code> rather than <code>==</code> avoids glob-expansion problems with special characters</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td><code>--max-iterations</code> is the escape hatch</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Set an escape hatch</p>
+<p>Without <code>--max-iterations</code> <em>or</em> a completion promise, the loop runs forever.</p>
+</div>
+<h3 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/ralph-loop<span class="w"> </span><span class="s2">"your task description"</span><span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+<span class="c1">#   --max-iterations &lt;n&gt;          stop after N iterations</span>
+<span class="c1">#   --completion-promise &lt;text&gt;   stop when Claude outputs this in a &lt;promise&gt; tag</span>
+
+/cancel-ralph<span class="w">                     </span><span class="c1"># cancel the loop</span>
+</code></pre></div>
+<p>Three ways to bound a run:</p>
+<div class="highlight"><pre><span></span><code># Run a task exactly N times
+/ralph-loop:ralph-loop SAY HELLO --max-iterations 3
+
+# Stop on a signal when you don't know how many iterations it will take
+/ralph-loop:ralph-loop SAY HELLO --completion-promise "DONE"
+
+# Both: stop on the signal, but never run forever
+/ralph-loop:ralph-loop SAY HELLO --completion-promise "DONE" --max-iterations 3
+</code></pre></div>
+<h3 id="when-it-fits">When It Fits<a class="headerlink" href="#when-it-fits" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Good for</th>
+<th>Not good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Well-defined tasks with clear success criteria</td>
+<td>Tasks needing human judgment</td>
+</tr>
+<tr>
+<td>Iterative refinement and self-correction</td>
+<td>One-shot operations</td>
+</tr>
+<tr>
+<td>Greenfield projects</td>
+<td>Unclear success criteria</td>
+</tr>
+</tbody>
+</table>
+<h3 id="philosophy-and-best-practices">Philosophy and Best Practices<a class="headerlink" href="#philosophy-and-best-practices" title="Permanent link">&para;</a></h3>
+<p>The philosophy:</p>
+<ul>
+<li><strong>Iteration beats perfection.</strong> Don't aim to be right first try. Let the loop refine.</li>
+<li><strong>Failures are data.</strong> "Deterministically bad" means failures are predictable and informative. Use them to tune the prompt.</li>
+<li><strong>Operator skill matters.</strong> Success depends on writing good prompts, not only on having a good model.</li>
+<li><strong>Persistence wins.</strong> The loop handles retry logic for you.</li>
+</ul>
+<p>The best practices: clear completion criteria, incremental goals, self-correction, and escape hatches.</p>
+<div class="admonition tip">
+<p class="admonition-title">Always set <code>--max-iterations</code></p>
+<p>It is your safety net against impossible tasks.</p>
+</div>
+<h2 id="variants">Variants<a class="headerlink" href="#variants" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Loop style</th>
+<th>Platforms</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hieutrtr/ralphmad">ralphmad</a></td>
+<td>Same stop-hook mechanism as <code>ralph-loop</code></td>
+<td>Claude Code only</td>
+<td>The BMAD SDLC on top. The prompt is a template populated from project artifacts at runtime. Fourteen phase-gated workflows, from product brief through PRD, architecture, and epics to implementation. A human triggers each phase</td>
+</tr>
+<tr>
+<td><a href="https://github.com/snarktank/ralph">Ralph</a></td>
+<td>External bash loop, fresh context each iteration</td>
+<td>Amp and Claude Code</td>
+<td>A generic variant. The task list lives in <code>prd.json</code> with pass/fail flags. A React flowchart visualiser serves as documentation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/LarsCowe/bmalph">Bmalph</a></td>
+<td>External bash loop</td>
+<td>Claude Code, Codex, Cursor, Windsurf, Copilot, Aider</td>
+<td>A full production tool. npm CLI (<code>bmalph run</code>) with a Node.js TUI dashboard. Bundles BMAD plus Ralph: humans plan interactively, then implementation is fully automated. Circuit breaker, rate limiting, detach support</td>
+</tr>
+</tbody>
+</table>
+<h2 id="four-ways-to-keep-it-going">Four Ways to Keep It Going<a class="headerlink" href="#four-ways-to-keep-it-going" title="Permanent link">&para;</a></h2>
+<p>Ralph is one of four ways to make the agent keep working without babysitting every turn. They differ in two ways:</p>
+<ul>
+<li><em>what makes them stop</em></li>
+<li><em>whether each iteration is a fresh process or the same session</em></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What stops it</th>
+<th>Context per iteration</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Original Ralph</strong></td>
+<td>Nothing, unless the prompt says so</td>
+<td>Fresh process, no carried context</td>
+<td>Long unattended builds where a clean context each pass is a feature</td>
+</tr>
+<tr>
+<td><strong><code>/ralph-loop</code></strong></td>
+<td><code>--max-iterations</code> or a <code>&lt;promise&gt;</code> tag</td>
+<td>Same session, context accumulates</td>
+<td>Iterative self-correction you want to watch</td>
+</tr>
+<tr>
+<td><strong><code>/goal</code></strong></td>
+<td>The condition being met</td>
+<td>Same session</td>
+<td>Long-horizon tasks with a clear definition of done</td>
+</tr>
+<tr>
+<td><strong><code>/loop</code></strong></td>
+<td>You, or Claude deciding the work is done</td>
+<td>Same session</td>
+<td>Recurring or periodic work, polling</td>
+</tr>
+</tbody>
+</table>
+<h3 id="original-ralph">Original Ralph<a class="headerlink" href="#original-ralph" title="Permanent link">&para;</a></h3>
+<p>Geoffrey Huntley's naive-persistence technique: a shell loop around the CLI.</p>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="w"> </span>:<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>cat<span class="w"> </span>PROMPT.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>claude-code<span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</code></pre></div>
+<ul>
+<li>A fresh process every iteration means the agent rediscovers state from files and git history.</li>
+<li>There is no install. It's only a loop, and you own the script.</li>
+<li>Maximum control, no context rot.</li>
+</ul>
+<h3 id="ralph-loop"><code>/ralph-loop</code><a class="headerlink" href="#ralph-loop" title="Permanent link">&para;</a></h3>
+<p>The <a href="#the-ralph-loop-plugin">plugin above</a>. A <code>Stop</code> hook intercepts exit and re-feeds the same prompt. The iteration count is tracked in <code>.claude/ralph-loop.local.md</code>.</p>
+<p>Use it for "keep refining until tests pass", when you want to watch progress and keep the accumulated context.</p>
+<h3 id="goal"><code>/goal</code><a class="headerlink" href="#goal" title="Permanent link">&para;</a></h3>
+<p>A session-level completion condition. A small fast model checks it after each turn. See <a href="../loops/#goal"><code>/goal</code></a>.</p>
+<p>Codex has a similar feature: <a href="../../codex/loops/#goal-mode">Goal Mode</a>.</p>
+<h3 id="loop"><code>/loop</code><a class="headerlink" href="#loop" title="Permanent link">&para;</a></h3>
+<p><code>/loop</code> re-runs a prompt or slash command when a time interval elapses, rather than after each turn.</p>
+<ul>
+<li>Omit the interval and the model self-paces.</li>
+<li>It stops when you stop it, or when Claude decides the work is done.</li>
+<li>Good for polling and recurring chores: "check the deploy every 5 minutes", "keep running <code>/babysit-prs</code>".</li>
+<li>Not for a single converging task.</li>
+</ul>
+<p><a href="https://code.claude.com/docs/en/scheduled-tasks#schedule-a-recurring-prompt-with-/loop">Docs</a></p>
+<div class="highlight"><pre><span></span><code>/loop<span class="w"> </span>5m<span class="w"> </span>/my-command<span class="w">    </span><span class="c1"># fixed cadence</span>
+/loop<span class="w"> </span>&lt;prompt&gt;<span class="w">          </span><span class="c1"># self-paced</span>
+</code></pre></div>
+<hr />
+<p><strong>Codex:</strong> no Ralph page; see the <a href="../../codex/">Codex overview</a> · <strong>Previous:</strong> <a href="../skills/">4. Work With a Spec</a> · <strong>Next:</strong> <a href="../multi_agent/">5. Orchestrate Multiple Agents</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax-init.js"></script>
+      
+        <script src="../../../../javascripts/anchor-redirects-map.js"></script>
+      
+        <script src="../../../../javascripts/anchor-redirects.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
